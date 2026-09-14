@@ -6,10 +6,13 @@ Personal portfolio for entry-level software engineering roles. The site focuses 
 
 - Hero with recruiter-focused positioning and résumé/contact actions
 - Combined "What I bring" section for education, engineering strengths and core technologies
-- Three selected project case studies:
+- Six selected projects:
+  - Coding Adventure — personal continuation of a collaborative hackathon game
   - Interactive Cell Annotation Platform
   - Spend Wise
-  - AI Financial Assistant
+  - CryptoChat
+  - Instagram Connection Analyzer
+  - Can You Pass the ATS?
 - Experience timeline
 - Direct contact, LinkedIn, GitHub and résumé links
 

@@ -638,6 +638,10 @@ select:focus-visible,
   background-color: #f8fffb;
 }
 
+.project-adventure {
+  background-color: #f7fff0;
+}
+
 .project-ats {
   background-color: #fff7f5;
 }

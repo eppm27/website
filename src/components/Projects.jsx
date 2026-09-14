@@ -4,6 +4,26 @@ import { Annotation, SectionLabel, Sticker, TechTag } from "./ScrapbookBits";
 const projects = [
   {
     number: "01",
+    short: "coding adventure",
+    title: "Coding Adventure",
+    caption: "a personal continuation of a team hackathon project, expanded into five coding games",
+    image: "/projects/coding-adventure.png",
+    actions: [
+      { label: "GitHub", href: "https://github.com/eppm27/coding-adventure" },
+      { label: "Original team project", href: "https://github.com/Milktea0408/Hackathon" },
+    ],
+    tags: ["JavaScript", "HTML", "CSS", "localStorage", "Node.js Tests"],
+    notes: [
+      ["expanded", "five playable modes"],
+      ["logic", "data-driven challenges"],
+      ["access", "keyboard + reduced motion"],
+      ["progress", "local scores + badges"],
+    ],
+    sticker: "PLAY & LEARN ☆",
+    layout: "adventure",
+  },
+  {
+    number: "02",
     short: "cell annotation",
     title: "Interactive Cell Annotation Platform",
     caption: "annotation tools for whole-slide imagery",
@@ -20,7 +40,7 @@ const projects = [
     layout: "feature",
   },
   {
-    number: "02",
+    number: "03",
     short: "spend wise",
     title: "Spend Wise",
     caption: "budgeting, transactions and finance workflows",
@@ -35,7 +55,7 @@ const projects = [
     layout: "receipt",
   },
   {
-    number: "03",
+    number: "04",
     short: "cryptochat",
     title: "CryptoChat",
     caption: "crypto chat, market data and portfolio features",
@@ -52,7 +72,7 @@ const projects = [
     layout: "chat",
   },
   {
-    number: "04",
+    number: "05",
     short: "connection analyzer",
     title: "Instagram Connection Analyzer",
     caption: "local analysis for Instagram export files",
@@ -72,7 +92,7 @@ const projects = [
     layout: "analyzer",
   },
   {
-    number: "05",
+    number: "06",
     short: "ats game",
     title: "Can You Pass the ATS?",
     caption: "resume scoring game for early-career candidates",
