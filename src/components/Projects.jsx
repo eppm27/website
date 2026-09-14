@@ -9,6 +9,7 @@ const projects = [
     caption: "a personal continuation of a team hackathon project, expanded into five coding games",
     image: "/projects/coding-adventure.png",
     actions: [
+      { label: "Play", href: "https://coding-adventure-sigma.vercel.app/" },
       { label: "GitHub", href: "https://github.com/eppm27/coding-adventure" },
       { label: "Original team project", href: "https://github.com/Milktea0408/Hackathon" },
     ],
