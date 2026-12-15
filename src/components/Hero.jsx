@@ -1,6 +1,8 @@
 import { motion } from "motion/react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Bug from "./Bug";
+import ModeToggles from "./ModeToggles";
+import useShyBugs from "../hooks/useShyBugs";
 import { RESUME } from "../data/projects";
 
 const MotionDiv = motion.div;
@@ -20,31 +22,38 @@ const colony = [
 const spring = { type: "spring", stiffness: 90, damping: 13 };
 
 // Ei: the specimen in the middle of the dish, in lab goggles.
+// Ei's pupils follow the pointer through --lx / --ly (set by useShyBugs).
 const EiBug = () => (
-  <div className="bug drift ei-bug">
-    <div className="blob bug-body" style={{ background: "#9C86FF" }} />
+  <div className="bug ei-bug">
+    <div className="drift">
+    <div className="blob bug-body" style={{ background: "#9C86FF", "--glow": "#9C86FF" }} />
     <svg viewBox="0 0 104 104" aria-hidden="true">
       <path className="wig" d="M52 6 q-4 -12 6 -18" stroke="#1E1240" strokeWidth="3.5" fill="none" strokeLinecap="round" />
       <circle cx="58" cy="-13" r="5" fill="#FFD23F" stroke="#1E1240" strokeWidth="2.5" />
       <circle cx="38" cy="44" r="13" fill="#E9F6FF" stroke="#1E1240" strokeWidth="3.5" />
       <circle cx="66" cy="44" r="13" fill="#E9F6FF" stroke="#1E1240" strokeWidth="3.5" />
       <path d="M51 44 h2" stroke="#1E1240" strokeWidth="3.5" />
-      <circle className="eye" cx="38" cy="44.5" r="5" fill="#1E1240" />
-      <circle className="eye" cx="66" cy="44.5" r="5" fill="#1E1240" />
+      <g className="look">
+        <circle className="eye" cx="38" cy="44.5" r="5" fill="#1E1240" />
+        <circle className="eye" cx="66" cy="44.5" r="5" fill="#1E1240" />
+      </g>
       <ellipse cx="28" cy="64" rx="8" ry="4.5" fill="#FF4F8B" opacity=".55" />
       <ellipse cx="76" cy="64" rx="8" ry="4.5" fill="#FF4F8B" opacity=".55" />
       <path d="M45 66 q7 7 14 0" stroke="#1E1240" strokeWidth="3.5" fill="none" strokeLinecap="round" />
     </svg>
+    </div>
   </div>
 );
 
-const Hero = () => {
+const Hero = ({ modes }) => {
   const [mag, setMag] = useState(10);
   const view = MAGS[mag];
+  const viewRef = useRef(null);
+  const shy = useShyBugs(viewRef);
 
   return (
-    <header className="hero band">
-      <nav className="wrap nav" aria-label="Main">
+    <header className="hero band" data-alive>
+      <nav id="top-nav" className="wrap nav" aria-label="Main">
         <a href="#top" className="wordmark">ei.lab</a>
         <div className="nav-links">
           <a href="#specimens">specimens</a>
@@ -52,6 +61,7 @@ const Hero = () => {
           <a href="#say-hi">say hi</a>
           <a href={RESUME} className="pill-yellow" download>résumé</a>
         </div>
+        <ModeToggles {...modes} />
       </nav>
 
       <div id="top" className="wrap hero-grid">
@@ -89,7 +99,7 @@ const Hero = () => {
                 ))}
               </div>
             </div>
-            <p className="hand try-note">try 40× ✶</p>
+            <p className="hand try-note">try 40× ✶ <span className="try-sub">then poke the bugs</span></p>
           </div>
         </div>
 
@@ -97,9 +107,11 @@ const Hero = () => {
           <div
             className="lens hero-lens"
             role="img"
+            {...shy}
             aria-label={`A microscope view at ${mag} times: a pink dish of small, round, blinking bugs.${mag === 40 ? " The biggest one, in lab goggles, says hi, I'm Ei." : ""}`}
           >
             <MotionDiv
+              ref={viewRef}
               className="lens-view"
               animate={{ scale: view.zoom, y: mag === 40 ? "9%" : "0%" }}
               transition={spring}

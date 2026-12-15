@@ -2,7 +2,7 @@ import Bug from "./Bug";
 import { EMAIL, GITHUB, LINKEDIN } from "../data/projects";
 
 const SayHi = () => (
-  <section id="say-hi" className="band section say-hi">
+  <section id="say-hi" className="band section say-hi" data-alive>
     <div className="wrap say-hi-grid">
       <div>
         <h2 className="display say-hi-title">Got a bug for me?</h2>

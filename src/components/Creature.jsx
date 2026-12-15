@@ -109,7 +109,7 @@ const props = {
 
 const Creature = ({ project }) => (
   <div className="creature">
-    <div className="blob creature-body" style={{ background: project.color }} />
+    <div className="blob creature-body" style={{ background: project.color, "--glow": project.color }} />
     <svg viewBox="0 0 300 300" aria-hidden="true">
       {props[project.id]}
     </svg>
