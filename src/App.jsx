@@ -1,28 +1,23 @@
 import { MotionConfig } from "motion/react";
-import Navbar from "./components/Navbar";
-import Home from "./components/Home";
-import About from "./components/About";
-import Experience from "./components/Experience";
-import Projects from "./components/Projects";
-import Contact from "./components/Contact";
+import Hero from "./components/Hero";
+import SkillsTape from "./components/SkillsTape";
+import Specimens from "./components/Specimens";
+import Notebook from "./components/Notebook";
+import SayHi from "./components/SayHi";
 import Footer from "./components/Footer";
-import { ScrollProgress } from "./components/MotionPrimitives";
 
 function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-transparent text-ink">
-        <ScrollProgress />
-        <Navbar />
-        <main className="pt-20 sm:pt-24">
-          <Home />
-          <About />
-          <Projects />
-          <Experience />
-          <Contact />
-        </main>
-        <Footer />
-      </div>
+      <a href="#specimens" className="skip-link">Skip to projects</a>
+      <Hero />
+      <main>
+        <SkillsTape />
+        <Specimens />
+        <Notebook />
+        <SayHi />
+      </main>
+      <Footer />
     </MotionConfig>
   );
 }

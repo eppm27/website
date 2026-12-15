@@ -4,23 +4,28 @@ Personal portfolio for entry-level software engineering roles. The site focuses 
 
 ## Current Structure
 
-- Hero with recruiter-focused positioning and résumé/contact actions
-- Combined "What I bring" section for education, engineering strengths and core technologies
-- Six selected projects:
+The site is **Ei's specimen lab**: projects live as friendly bugs under a microscope, in Gram stain colours (crystal violet, safranin pink, iodine yellow) on agar cream.
+
+- Hero: a microscope lens of drifting, blinking bugs, with 4× / 10× / 40× magnification (at 40× the specimen in goggles says hi)
+- Skills tape scrolling across the page
+- Specimens: a slide tray of six projects; picking a slide puts that project's creature under a second lens beside its label card (notes, stack, screenshot, links)
   - Coding Adventure — personal continuation of a collaborative hackathon game
   - Interactive Cell Annotation Platform
   - Spend Wise
   - CryptoChat
   - Instagram Connection Analyzer
   - Can You Pass the ATS?
-- Experience timeline
-- Direct contact, LinkedIn, GitHub and résumé links
+- Lab notebook: experience and education
+- Say hi: email, LinkedIn, GitHub and résumé
+
+Project data lives in `src/data/projects.js`; each project's creature is drawn in `src/components/Creature.jsx`. All motion stops under `prefers-reduced-motion`.
 
 ## Tech Stack
 
 - React
 - Vite
 - Tailwind CSS
+- Motion
 - JavaScript
 
 ## Local Development
