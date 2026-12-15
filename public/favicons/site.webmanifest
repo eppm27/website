@@ -1,6 +1,6 @@
 {
-  "name": "Ei Phyu Phyu Mon Portfolio",
-  "short_name": "Ei Mon",
+  "name": "ei.lab: Ei Phyu Phyu Mon",
+  "short_name": "ei.lab",
   "icons": [
     {
       "src": "/favicons/favicon.svg",
@@ -19,7 +19,7 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#fffaf3",
-  "background_color": "#fffaf3",
+  "theme_color": "#4B2BD8",
+  "background_color": "#FFF1E8",
   "display": "standalone"
 }
