@@ -692,6 +692,13 @@ svg .eye {
   font-size: 24px;
 }
 
+/* Touch screens have no arrow keys to mention. */
+@media (hover: none) and (pointer: coarse) {
+  .keys-hint {
+    display: none;
+  }
+}
+
 .tray-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1182,7 +1189,7 @@ svg .eye {
 }
 
 @media (max-width: 600px) {
-  .floating-link:not([href="#say-hi"]) {
+  .floating-link:not([href="/#say-hi"]) {
     display: none;
   }
 }
@@ -1193,6 +1200,13 @@ svg .eye {
   position: relative;
   height: 210vh;
   background: var(--stain);
+}
+
+/* On phones the zoom takes about half a screen of scrolling instead of a whole one. */
+@media (max-width: 600px) {
+  .dive {
+    height: 150vh;
+  }
 }
 
 .dive-sticky {
@@ -1381,6 +1395,20 @@ svg .eye {
   font-size: 15px;
 }
 
+/* Phones: a smaller jar, and room under the footer so it never covers the last line. */
+@media (max-width: 600px) {
+  .jar {
+    right: 10px;
+    bottom: 10px;
+    transform-origin: 100% 100%;
+    scale: 0.8;
+  }
+
+  .footer {
+    padding-bottom: 96px;
+  }
+}
+
 .confetti {
   position: fixed;
   right: 44px;
@@ -1480,9 +1508,16 @@ svg .eye {
   overflow: visible;
 }
 
-.annot-box rect {
-  fill: rgba(255, 123, 172, 0.12);
-  stroke: var(--rose);
+/* A solid ink halo under bright dashes, so boxes show on cream, purple and yellow alike. */
+.annot-box .annot-halo {
+  fill: rgba(255, 123, 172, 0.14);
+  stroke: var(--ink);
+  stroke-width: 7;
+}
+
+.annot-box .march {
+  fill: none;
+  stroke: var(--iodine);
   stroke-width: 3;
   stroke-dasharray: 8 4;
 }
@@ -1544,6 +1579,31 @@ input.annot-label {
   background: var(--iodine);
   border-color: var(--iodine);
   color: var(--ink);
+}
+
+/* ---------- 404 ---------- */
+
+.not-found {
+  min-height: 80vh;
+  padding-top: 110px;
+}
+
+.not-found-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 48px;
+}
+
+.not-found-lens {
+  flex: none;
+  width: min(calc(100% - 40px), 240px);
+  margin: 20px;
+  background: radial-gradient(circle at 38% 34%, #fff, #ffe6f0);
+  box-shadow:
+    0 0 0 10px var(--ink),
+    0 0 0 18px var(--agar),
+    0 0 0 21px var(--ink);
 }
 
 /* ---------- lab report pages ---------- */

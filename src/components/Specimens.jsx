@@ -1,9 +1,10 @@
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import Creature from "./Creature";
 import { projects } from "../data/projects";
+import { reportPath } from "../router";
 
-const MotionDiv = motion.div;
+const MotionDiv = m.div;
 const pop = { type: "spring", stiffness: 260, damping: 14 };
 const glide = { layout: { type: "spring", stiffness: 210, damping: 24 } };
 const STEP = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
@@ -122,7 +123,9 @@ const Specimens = () => {
           </div>
 
           <div className="tray">
-            <p className="hand tray-note" id="tray-label">slide tray: tap one, or use the arrow keys</p>
+            <p className="hand tray-note" id="tray-label">
+              slide tray: tap one<span className="keys-hint">, or use the arrow keys</span>
+            </p>
             <MotionDiv layoutScroll className="tray-grid" role="radiogroup" aria-labelledby="tray-label">
               {projects.map((p, index) => {
                 const on = p.id === pickId;
@@ -192,7 +195,7 @@ const Specimens = () => {
 
               <div className="card-links">
                 {project.report && (
-                  <a href={`#/lab/${project.id}`} className="pill-yellow">read the lab report →</a>
+                  <a href={reportPath(project.id)} className="pill-yellow">read the lab report →</a>
                 )}
                 {project.links.map((link) => (
                   <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="pill-dark">

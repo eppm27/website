@@ -1,8 +1,8 @@
-import { motion } from "motion/react";
+import { m } from "motion/react";
 
-const MotionLi = motion.li;
-const MotionP = motion.p;
-const MotionPath = motion.path;
+const MotionLi = m.li;
+const MotionP = m.p;
+const MotionPath = m.path;
 
 // From the CV. Myed.it and Practera only have one line so far: add more when you can.
 const entries = [
@@ -114,14 +114,14 @@ const Notebook = () => (
               >
                 {e.when}
               </MotionP>
-              <motion.h3 className="entry-role" variants={reveal} transition={{ duration: 0.4 }}>
+              <m.h3 className="entry-role" variants={reveal} transition={{ duration: 0.4 }}>
                 {e.role}
-              </motion.h3>
-              <motion.ul className="entry-notes" variants={reveal} transition={{ duration: 0.4 }}>
+              </m.h3>
+              <m.ul className="entry-notes" variants={reveal} transition={{ duration: 0.4 }}>
                 {e.notes.map((note) => (
                   <li key={note}>{note}</li>
                 ))}
-              </motion.ul>
+              </m.ul>
               <svg className={`doodle doodle-${e.doodle}`} viewBox="0 0 48 48" aria-hidden="true">
                 <MotionPath
                   d={doodles[e.doodle]}

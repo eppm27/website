@@ -1,10 +1,11 @@
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { useEffect, useRef } from "react";
 import Creature from "./Creature";
 import { projects } from "../data/projects";
+import { reportPath } from "../router";
 
-const MotionSection = motion.section;
-const MotionPath = motion.path;
+const MotionSection = m.section;
+const MotionPath = m.path;
 
 const withReports = projects.filter((p) => p.report);
 
@@ -52,7 +53,7 @@ const LabReport = ({ project }) => {
   return (
     <main id="main" className="report band section">
       <div className="wrap report-wrap">
-        <a href="#specimens" className="hand back-link">← back to the slide tray</a>
+        <a href="/#specimens" className="hand back-link">← back to the slide tray</a>
 
         <header className="report-head">
           <div className="lens report-lens" style={{ "--tint": project.tint }} role="img" aria-label={project.creature}>
@@ -108,8 +109,8 @@ const LabReport = ({ project }) => {
         </div>
 
         <nav className="report-pager" aria-label="More lab reports">
-          <a href={`#/lab/${prev.id}`} className="pill-outline">← {prev.title}</a>
-          <a href={`#/lab/${next.id}`} className="pill-outline">{next.title} →</a>
+          <a href={reportPath(prev.id)} className="pill-outline">← {prev.title}</a>
+          <a href={reportPath(next.id)} className="pill-outline">{next.title} →</a>
         </nav>
       </div>
     </main>

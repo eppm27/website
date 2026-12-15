@@ -1,11 +1,11 @@
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { useRef, useState } from "react";
 import Bug from "./Bug";
 import ModeToggles from "./ModeToggles";
 import useShyBugs from "../hooks/useShyBugs";
 import { RESUME } from "../data/projects";
 
-const MotionDiv = motion.div;
+const MotionDiv = m.div;
 
 const MAGS = {
   4: { zoom: 0.55, scale: "250 µm", turret: 0 },

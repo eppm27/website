@@ -1,9 +1,9 @@
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 
-const MotionDiv = motion.div;
-const MotionSvg = motion.svg;
-const MotionP = motion.p;
+const MotionDiv = m.div;
+const MotionSvg = m.svg;
+const MotionP = m.p;
 
 const KEY = "eilab-slide-ready";
 
@@ -31,7 +31,7 @@ const Loader = ({ onDone }) => {
     } catch {
       /* private mode: show it again next time, no harm done */
     }
-    const timer = setTimeout(() => setShow(false), 2300);
+    const timer = setTimeout(() => setShow(false), 1250);
     return () => clearTimeout(timer);
   }, [show, onDone]);
 
@@ -42,14 +42,14 @@ const Loader = ({ onDone }) => {
           className="loader"
           aria-hidden="true"
           onClick={() => setShow(false)}
-          exit={{ opacity: 0, transition: { duration: 0.35 } }}
+          exit={{ opacity: 0, transition: { duration: 0.2 } }}
         >
           <MotionSvg
             className="pipette"
             viewBox="0 0 60 200"
             initial={{ y: -260 }}
             animate={{ y: 0 }}
-            transition={{ type: "spring", stiffness: 120, damping: 14 }}
+            transition={{ type: "spring", stiffness: 170, damping: 16 }}
           >
             <rect x="16" y="0" width="28" height="56" rx="14" fill="#FF7BAC" stroke="#1E1240" strokeWidth="5" />
             <path d="M20 56h20v86l-10 34-10-34z" fill="#E9F6FF" stroke="#1E1240" strokeWidth="5" strokeLinejoin="round" />
@@ -59,19 +59,19 @@ const Loader = ({ onDone }) => {
             className="drop"
             initial={{ y: 0, opacity: 0, scaleY: 1 }}
             animate={{ y: [0, 0, 120], opacity: [0, 1, 1], scaleY: [0.6, 1.25, 1] }}
-            transition={{ delay: 0.75, duration: 0.45, times: [0, 0.3, 1], ease: "easeIn" }}
+            transition={{ delay: 0.4, duration: 0.3, times: [0, 0.3, 1], ease: "easeIn" }}
           />
           <MotionDiv
             className="splash"
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
-            transition={{ delay: 1.2, duration: 0.8, ease: [0.7, 0, 0.25, 1] }}
+            transition={{ delay: 0.68, duration: 0.55, ease: [0.7, 0, 0.25, 1] }}
           />
           <MotionP
             className="hand loader-note"
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
+            transition={{ delay: 0.1 }}
           >
             preparing slide…
           </MotionP>

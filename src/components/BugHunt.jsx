@@ -1,9 +1,9 @@
-import { AnimatePresence, motion, useAnimate, useReducedMotion } from "motion/react";
+import { AnimatePresence, m, useAnimate, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { projects, RESUME } from "../data/projects";
 
-const MotionButton = motion.button;
-const MotionSpan = motion.span;
+const MotionButton = m.button;
+const MotionSpan = m.span;
 
 const KEY = "eilab-caught";
 const colors = projects.map((p) => p.color);
@@ -66,6 +66,7 @@ const Runner = ({ color, jarRef, onCaught, onEscaped }) => {
       ref={scope}
       type="button"
       className="runner"
+      tabIndex={-1}
       style={{ "--bug": color, opacity: 0 }}
       onClick={catchIt}
       aria-label="A runaway bug! Catch it"

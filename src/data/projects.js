@@ -1,5 +1,5 @@
 // Each project is a specimen: a little bug drawn in Creature.jsx, shown under the lens.
-// `report` feeds its lab report page (#/lab/<id>). Facts come from each repo's README and the CV.
+// `report` feeds its lab report page (/lab/<id>). Facts come from each repo's README and the CV.
 // `image: null` shows a drawn plate until a real screenshot is added to public/projects.
 export const projects = [
   {
@@ -16,7 +16,7 @@ export const projects = [
       { label: "GitHub", href: "https://github.com/eppm27/coding-adventure" },
       { label: "Original team project", href: "https://github.com/Milktea0408/Hackathon" },
     ],
-    image: "/projects/coding-adventure.png",
+    image: "/projects/coding-adventure.webp",
     color: "#FFD23F",
     tint: "#FFE9A8",
     creature: "A yellow bug in a pink crown, waving a little pixel sword.",
@@ -49,7 +49,7 @@ export const projects = [
     notes: ["zoom + layered tools", "SVS slide tiling", "FastAPI image processing", "admin user management"],
     tags: ["React", "TypeScript", "FastAPI", "SQLite", "OpenSlide", "Docker"],
     links: [{ label: "GitHub", href: "https://github.com/eppm27/CellAnnotation" }],
-    image: "/projects/cell-annotation.png",
+    image: "/projects/cell-annotation.webp",
     color: "#FF7BAC",
     tint: "#FFC9DC",
     creature: "A pink cell inside a dashed annotation box tagged cell #12.",
@@ -130,7 +130,7 @@ export const projects = [
       { label: "Live", href: "https://connection-analyzer.vercel.app/" },
       { label: "GitHub", href: "https://github.com/eppm27/WhoUnfollowed" },
     ],
-    image: "/projects/instagram-connection-analyzer.png",
+    image: "/projects/instagram-connection-analyzer.webp",
     color: "#C9BBFF",
     tint: "#EEE9FF",
     creature: "A pale lilac bug with a minus one tag and a magnifying glass.",
@@ -164,7 +164,7 @@ export const projects = [
       { label: "Live", href: "https://ats-game-xi.vercel.app/" },
       { label: "GitHub", href: "https://github.com/eppm27/ats-game" },
     ],
-    image: "/projects/ats-game.png",
+    image: "/projects/ats-game.webp",
     color: "#FFB067",
     tint: "#FFE0C2",
     creature: "An orange bug holding a ticked-off résumé, with a score of 92.",
