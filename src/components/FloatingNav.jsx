@@ -1,8 +1,8 @@
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { useEffect, useState } from "react";
 import ModeToggles from "./ModeToggles";
 
-const MotionNav = motion.nav;
+const MotionNav = m.nav;
 
 // A small pill that drops in once the hero's own nav has scrolled away (always on report pages).
 const FloatingNav = ({ modes, always = false }) => {
@@ -28,10 +28,10 @@ const FloatingNav = ({ modes, always = false }) => {
           exit={{ y: -90, x: "-50%" }}
           transition={{ type: "spring", stiffness: 260, damping: 22 }}
         >
-          <a href="#top" className="display floating-mark">ei.lab</a>
-          <a href="#specimens" className="floating-link">specimens</a>
-          <a href="#notebook" className="floating-link">notebook</a>
-          <a href="#say-hi" className="floating-link">say hi</a>
+          <a href="/#top" className="display floating-mark">ei.lab</a>
+          <a href="/#specimens" className="floating-link">specimens</a>
+          <a href="/#notebook" className="floating-link">notebook</a>
+          <a href="/#say-hi" className="floating-link">say hi</a>
           <ModeToggles {...modes} />
         </MotionNav>
       )}

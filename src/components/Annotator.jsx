@@ -60,6 +60,7 @@ const Annotator = ({ active, onExit }) => {
           {shown.map((box, i) => (
             <div key={i} className="annot-box" style={{ left: box.x, top: box.y, width: box.w, height: box.h }}>
               <svg width={box.w} height={box.h} aria-hidden="true">
+                <rect className="annot-halo" x="2" y="2" width={Math.max(0, box.w - 4)} height={Math.max(0, box.h - 4)} rx="8" />
                 <rect className="march" x="2" y="2" width={Math.max(0, box.w - 4)} height={Math.max(0, box.h - 4)} rx="8" />
               </svg>
               {box.label !== "" &&

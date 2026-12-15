@@ -1,10 +1,10 @@
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { m, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import Bug from "./Bug";
 
-const MotionDiv = motion.div;
-const MotionP = motion.p;
-const MotionSpan = motion.span;
+const MotionDiv = m.div;
+const MotionP = m.p;
+const MotionSpan = m.span;
 
 // Placed away from the middle, so zooming in slides them off the edges.
 const crowd = [
