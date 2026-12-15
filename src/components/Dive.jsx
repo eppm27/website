@@ -15,8 +15,11 @@ const crowd = [
 ];
 
 // Scroll down and the lens swells until it fills the screen, then washes into the next section.
-const Dive = () => {
-  const reduce = useReducedMotion();
+// Skipped entirely with reduced motion. The scroll tracker lives in DiveScene, so it only starts
+// when its section is actually on the page (useScroll throws if its target never mounts).
+const Dive = () => (useReducedMotion() ? null : <DiveScene />);
+
+const DiveScene = () => {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const [fill, setFill] = useState(6);
@@ -36,8 +39,6 @@ const Dive = () => {
   const note = useTransform(scrollYProgress, [0, 0.1, 0.55, 0.7], [0.6, 1, 1, 0]);
   const power = useTransform(scrollYProgress, [0.08, 0.78], [40, 400], { clamp: true });
   const label = useTransform(power, (v) => `${Math.round(v / 10) * 10}×`);
-
-  if (reduce) return null;
 
   return (
     <section ref={ref} className="dive" aria-hidden="true" data-alive>

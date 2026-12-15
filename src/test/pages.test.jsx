@@ -51,3 +51,17 @@ describe("pages", () => {
     expect(screen.getByRole("heading", { level: 1, name: "This slide is empty" })).toBeTruthy();
   });
 });
+
+describe("reduced motion", () => {
+  it("leaves out the scroll zoom without errors", async () => {
+    const errors = [];
+    const onError = (event) => errors.push(event.error ?? event.message);
+    window.addEventListener("error", onError);
+    visit("/");
+    // Let a few animation frames run, which is when a missing scroll target would throw.
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    window.removeEventListener("error", onError);
+    expect(document.querySelector(".dive")).toBeNull();
+    expect(errors).toEqual([]);
+  });
+});
