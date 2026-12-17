@@ -12,14 +12,35 @@ export const projects = [
     title: "Coding Adventure",
     blurb:
       "A personal continuation of a team hackathon project, expanded into five playable coding games.",
-    notes: ["five playable modes", "72 quiz questions", "keyboard + reduced motion", "local scores + badges"],
-    tags: ["JavaScript", "HTML", "CSS", "localStorage", "Node.js tests"],
+    notes: ["five games on one path", "88 quiz questions", "XP, streaks + a daily warm-up", "keyboard + reduced motion"],
+    tags: ["JavaScript", "HTML", "CSS", "localStorage", "Node.js tests", "Playwright"],
     links: [
       { label: "Play", href: "https://coding-adventure-sigma.vercel.app/" },
       { label: "GitHub", href: "https://github.com/eppm27/coding-adventure" },
       { label: "Original team project", href: "https://github.com/Milktea0408/Hackathon" },
     ],
     image: "/projects/coding-adventure.webp",
+    imageAlt:
+      "Coding Adventure home: the five games on a winding path, Pip the robot beside the next one, and a side panel with a 3-day streak, 140 XP, today's goal and a warm-up question.",
+    imageCaption: "the path home, with Pip at the next game",
+    gallery: [
+      {
+        src: "/projects/coding-adventure-phone.webp",
+        alt: "The path on a phone: two finished games with checks and their best scores, and Code Builder marked as the next stop.",
+        caption: "the path on a phone",
+        tall: true,
+      },
+      {
+        src: "/projects/coding-adventure-builder.webp",
+        alt: "Code Builder: three lines of JavaScript to put in order, with up and down buttons, and Pip holding blocks.",
+        caption: "Code Builder, put the lines in order",
+      },
+      {
+        src: "/projects/coding-adventure-lab.webp",
+        alt: "Creative Lab: a plan of Repeat 4 times, Move right and Say hello, and Pip at the flag saying Hello!",
+        caption: "Creative Lab, Pip runs your plan",
+      },
+    ],
     color: "#FFD23F",
     tint: "#FFE9A8",
     creature: "A yellow bug in a pink crown, waving a little pixel sword.",
@@ -29,13 +50,15 @@ export const projects = [
         "Started from a two-mode team hackathon prototype, then carried it on as a personal continuation.",
         "Plain HTML, CSS and JavaScript ES modules: no framework, backend or build step.",
         "Refactored state and rendering, replaced the question bank and added three new game modes.",
-        "Node.js checks for the question data and the game logic.",
+        "Pip, the mascot, is drawn by code as SVG, with a pose for each game. No generated images.",
+        "Node.js unit tests for the questions, scoring and progress, and Playwright tests that play every game on desktop and phone.",
       ],
       results: [
         "Five modes: Escape Room, Choose Your Adventure, Code Builder, Debug Dash and Creative Lab.",
-        "72 quiz questions with explanations, plus 9 Code Builder puzzles across three difficulties.",
-        "Keyboard controls, visible focus, a focus-contained dialog and reduced-motion support.",
-        "Personal bests and badges saved in the browser, with safe recovery when storage is unavailable.",
+        "A home page shaped like a path: finished games get a check and their best score, and Pip waits at the next one.",
+        "88 quiz questions and 15 Debug Dash bugs, each wrong answer explained, plus 9 Code Builder puzzles across three difficulties.",
+        "XP for every finished round, a day streak, a daily goal and a daily warm-up question, all saved in the browser with no sign-up.",
+        "Keyboard controls, visible focus, a focus-contained dialog, 44px tap targets and reduced-motion support.",
       ],
       discussion: [
         "The original team history is preserved, and the repo spells out which work came from the team and which came after.",
