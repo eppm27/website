@@ -105,6 +105,30 @@ const props = {
       </g>
     </>
   ),
+  capybara: (
+    <>
+      <circle cx="106" cy="86" r="12" fill="#A8703F" stroke={INK} strokeWidth="5" />
+      <circle cx="194" cy="86" r="12" fill="#A8703F" stroke={INK} strokeWidth="5" />
+      <path d="M112 124 q10 -9 20 0 M168 124 q10 -9 20 0" {...line} />
+      <circle cx="102" cy="144" r="9" fill="#FF7BAC" opacity=".55" />
+      <circle cx="198" cy="144" r="9" fill="#FF7BAC" opacity=".55" />
+      <ellipse cx="150" cy="162" rx="40" ry="26" fill="#E8B882" />
+      <path d="M134 148 q16 -8 32 0 q2 14 -16 16 q-18 -2 -16 -16z" fill="#4A2C1A" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+      <path d="M150 164 v6 M150 170 q-8 7 -14 1 M150 170 q8 7 14 1" {...line} strokeWidth="4" />
+      <g className="wig">
+        <circle cx="150" cy="58" r="20" fill="#FF9F1C" stroke={INK} strokeWidth="5" />
+        <path d="M150 38 q12 -14 24 -6 q-10 12 -24 6z" fill="#3FAE5A" stroke={INK} strokeWidth="4" />
+      </g>
+      <path
+        className="typing"
+        d="M236 92 c-14 -10 -26 -2 -22 10 c3 9 22 20 22 20 s19 -11 22 -20 c4 -12 -8 -20 -22 -10z"
+        fill="#FF7BAC"
+        stroke={INK}
+        strokeWidth="4.5"
+        strokeLinejoin="round"
+      />
+    </>
+  ),
 };
 
 const Creature = ({ project }) => (

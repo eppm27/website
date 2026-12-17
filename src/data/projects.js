@@ -278,6 +278,65 @@ export const projects = [
       ],
     },
   },
+  {
+    id: "capybara",
+    short: "capybara spring",
+    latin: "Hydrochoerus amans",
+    title: "Capybara Hot Spring",
+    blurb:
+      "A home-screen app for two: a hot spring where two capybaras soak together, with the everyday things a couple checks on in cards underneath.",
+    notes: ["two phones, one shared spring", "notifications on both", "works offline", "every picture drawn in code"],
+    tags: ["JavaScript", "Canvas", "PWA", "Vercel Functions", "Redis", "Web Push"],
+    links: [{ label: "GitHub", href: "https://github.com/eppm27/capybara" }],
+    image: "/projects/capybara.webp",
+    imageAlt:
+      "The hot spring seen from above: two capybaras in towels soak in blue water ringed by rocks, with floating mandarins, a cake, a Christmas tree, a letter and a 61 days counter.",
+    imageCaption: "the spring, with the phone on its side",
+    gallery: [
+      {
+        src: "/projects/capybara-card.webp",
+        alt: "The cover of the love card: two capybaras in a pond under pink skies and purple trees, one with a kiwi on its head and one with a strawberry.",
+        caption: "the love card's hand-drawn cover",
+        tall: true,
+      },
+      {
+        src: "/projects/capybara-dinner.webp",
+        alt: "What are we cooking? A pink gachapon machine with 20 dishes inside, and filters for noodles, rice, soupy, little bites and quick ones.",
+        caption: "the dinner machine: turn the knob",
+      },
+      {
+        src: "/projects/capybara-phone.webp",
+        alt: "The app upright on a phone: the spring at the top, and a weather card underneath.",
+        caption: "upright, with cards under the spring",
+      },
+    ],
+    color: "#D9A066",
+    tint: "#F3DCC2",
+    creature: "A capybara-brown bug with a mandarin on its head and a heart of steam.",
+    report: {
+      aim: "Give two people who are often apart one small shared place on their phones: a hot spring where two capybaras soak together, with the everyday things a couple checks on underneath.",
+      method: [
+        "Plain JavaScript with no framework or build step. The spring is drawn on a canvas every frame: the water, rocks, both capybaras and everything they wear are drawn in code, with no image files.",
+        "Installs to the home screen as a web app. A service worker keeps it working offline and delivers notifications to both phones.",
+        "One Vercel function is the server. It checks which phone is asking, then hands over to a small file per feature, with the data kept in Redis.",
+        "Anything sent without signal waits in an outbox and goes once the phone is back online.",
+        "Weather from Open-Meteo, live trains from Transport for NSW and flight tracking from AeroDataBox.",
+        "A local server with an in-memory store, and a script that runs through every server action, for trying changes without touching the real thing.",
+      ],
+      results: [
+        "On the spring: tap the water for a mandarin, send hearts and moods, fold paper boats, dress the capybaras up (with outfits for Lunar New Year and other festivals) and say good night.",
+        "In cards underneath: weather for both of you with what to wear, how far apart you are, on my way, trips and flights, flowers, keepsakes, and a dinner gachapon machine you can add your own recipes to.",
+        "Turn the phone on its side and the spring fills the screen.",
+        "A folded love card with a hand-drawn cover, opened from a letter on the spring.",
+        "Used every day, and shaped by that: about 190 changes in its first ten days.",
+      ],
+      discussion: [
+        "One rule keeps it calm: the spring is only for feelings and being together. Tools go in cards underneath, and anything new on the spring replaces something or only shows for a while.",
+        "Every card shares one one-line layout and every dialog one look, so new features slot in without the screen getting busier.",
+        "The pairing code and API keys live only in Vercel's settings, never in the repo.",
+      ],
+    },
+  },
 ];
 
 export const skills = [
@@ -286,6 +345,10 @@ export const skills = [
 ];
 
 export const RESUME = "/Ei-Phyu-Phyu-Mon-CV.pdf";
+
+// How many projects there are, as a word ("seven"), for text that counts them.
+const WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+export const inWords = (n) => WORDS[n] ?? String(n);
 export const EMAIL = "mailto:eppmon27@gmail.com";
 export const GITHUB = "https://github.com/eppm27";
 export const LINKEDIN = "https://www.linkedin.com/in/ei-phyu-phyu-mon-8517181ba/";

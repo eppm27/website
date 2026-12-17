@@ -1,6 +1,6 @@
 import { AnimatePresence, m, useAnimate, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { projects, RESUME } from "../data/projects";
+import { inWords, projects, RESUME } from "../data/projects";
 
 const MotionButton = m.button;
 const MotionSpan = m.span;
@@ -217,7 +217,7 @@ const BugHunt = ({ active }) => {
         {done ? (
           <>
             <p className="hand hunt-kicker">rare specimen unlocked ✶</p>
-            <h2 id="hunt-title" className="display hunt-title">You caught all six!</h2>
+            <h2 id="hunt-title" className="display hunt-title">You caught all {inWords(TOTAL)}!</h2>
             <p>
               Every runaway bug is back in the jar. Your reward is the rarest specimen in the lab:
               my résumé.
@@ -233,7 +233,7 @@ const BugHunt = ({ active }) => {
             <h2 id="hunt-title" className="display hunt-title">Some bugs got loose</h2>
             <p>
               Every so often a little bug scurries across the page. Click it to pop it in the jar.
-              Catch all six to unlock a rare specimen.
+              Catch all {inWords(TOTAL)} to unlock a rare specimen.
             </p>
             <p className="hunt-skip">
               Rather skip the chase? <a href={RESUME} download>Here&apos;s the résumé anyway.</a>
