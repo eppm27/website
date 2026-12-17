@@ -1727,6 +1727,38 @@ input.annot-label {
   font-size: 20px;
 }
 
+/* More figures under fig. 1. Phones stack them; wider screens use the layouts below. */
+.report-gallery {
+  display: grid;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.report-gallery .photo {
+  margin-top: 0;
+}
+
+@media (min-width: 760px) {
+  .report-gallery.has-tall {
+    grid-template-columns: 5fr 7fr;
+    align-items: start;
+  }
+
+  .report-gallery.has-tall .photo:first-child {
+    grid-row: span 2;
+  }
+
+  /* Otherwise two to a row; a `wide` figure takes a row of its own. */
+  .report-gallery:not(.has-tall) {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .report-gallery .photo.is-wide {
+    grid-column: 1 / -1;
+  }
+}
+
 .report-pager {
   margin-top: 44px;
   display: flex;

@@ -182,7 +182,7 @@ const Specimens = () => {
 
               {project.image ? (
                 <figure className="photo">
-                  <img src={project.image} alt={`${project.title} screenshot`} loading="lazy" />
+                  <img src={project.image} alt={project.imageAlt ?? `${project.title} screenshot`} loading="lazy" />
                 </figure>
               ) : (
                 <figure className="photo plate">

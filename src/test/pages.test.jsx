@@ -46,9 +46,23 @@ describe("pages", () => {
     expect(window.location.pathname).toBe("/lab/analyzer");
   });
 
-  it("shows the empty slide for unknown addresses, including projects without a report", () => {
-    visit("/lab/spend");
+  it("shows the empty slide for unknown addresses", () => {
+    visit("/lab/nothing-here");
     expect(screen.getByRole("heading", { level: 1, name: "This slide is empty" })).toBeTruthy();
+  });
+
+  it("shows extra figures in a lab report that has a gallery", () => {
+    visit("/lab/crypto");
+    expect(screen.getByRole("heading", { level: 1, name: "CryptoChat" })).toBeTruthy();
+    expect(screen.getByAltText(/Bit answering How is Bitcoin performing/)).toBeTruthy();
+    expect(screen.getByText(/fig\. 4:/)).toBeTruthy();
+  });
+
+  it("labels fig. 1 with the project's own caption when it has one", () => {
+    visit("/lab/spend");
+    expect(screen.getByRole("heading", { level: 1, name: "Spend Wise" })).toBeTruthy();
+    expect(screen.getByText("fig. 1: wireframes for the dashboard, reports and AI tips")).toBeTruthy();
+    expect(screen.getByText("fig. 4: wireframes: settings, profile and currency")).toBeTruthy();
   });
 });
 
