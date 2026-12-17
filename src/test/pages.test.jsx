@@ -57,6 +57,13 @@ describe("pages", () => {
     expect(screen.getByAltText(/Bit answering How is Bitcoin performing/)).toBeTruthy();
     expect(screen.getByText(/fig\. 4:/)).toBeTruthy();
   });
+
+  it("labels fig. 1 with the project's own caption when it has one", () => {
+    visit("/lab/spend");
+    expect(screen.getByRole("heading", { level: 1, name: "Spend Wise" })).toBeTruthy();
+    expect(screen.getByText("fig. 1: wireframes for the dashboard, reports and AI tips")).toBeTruthy();
+    expect(screen.getByText("fig. 4: wireframes: settings, profile and currency")).toBeTruthy();
+  });
 });
 
 describe("reduced motion", () => {

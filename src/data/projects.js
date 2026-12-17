@@ -1,7 +1,9 @@
 // Each project is a specimen: a little bug drawn in Creature.jsx, shown under the lens.
 // `report` feeds its lab report page (/lab/<id>). Facts come from each repo's README and the CV.
 // `image: null` shows a drawn plate until a real screenshot is added to public/projects.
-// `imageAlt` describes the main screenshot; `gallery` adds more figures to the lab report.
+// `imageAlt` describes the main screenshot and `imageCaption` labels it in the lab report.
+// `gallery` adds more figures to the report: mark a portrait first figure `tall` to sit it beside the rest,
+// or a landscape one `wide` to give it a row of its own.
 export const projects = [
   {
     id: "adventure",
@@ -77,31 +79,54 @@ export const projects = [
     latin: "Nummus prudens",
     title: "Spend Wise",
     blurb:
-      "A budget tracker for expenses, spending goals and reports, with optional spending tips from Gemini. Built in a team of five; I maintain it now.",
-    notes: ["goals + recurring expenses", "reports with PDF export", "dark mode + readable font", "Gemini spending tips"],
+      "A budget tracker for expenses, spending goals and reports, with optional spending tips from Gemini. Built in a team of five, where I drew the wireframes and worked on the frontend; I maintain it now.",
+    notes: ["goals + recurring expenses", "PDF reports", "93 backend tests", "Gemini spending tips"],
     tags: ["React", "Tailwind CSS", "Java", "Spring Boot", "PostgreSQL", "Gemini"],
     links: [{ label: "GitHub", href: "https://github.com/eppm27/SpendWise" }],
-    image: null,
+    image: "/projects/spend-wise.webp",
+    imageAlt:
+      "Spend Wise wireframes: a dashboard with balance and a save-versus-spend chart, a reports page with top categories, and AI spending suggestions.",
+    imageCaption: "wireframes for the dashboard, reports and AI tips",
+    gallery: [
+      {
+        src: "/projects/spend-wise-expense.webp",
+        alt: "Wireframes for the expense flow: the transaction list, adding, editing and deleting a transaction.",
+        caption: "wireframes: adding and editing expenses",
+        wide: true,
+      },
+      {
+        src: "/projects/spend-wise-goals.webp",
+        alt: "Wireframes for spending goals: current goals with a progress bar, and a form to create a goal.",
+        caption: "wireframes: spending goals",
+      },
+      {
+        src: "/projects/spend-wise-settings.webp",
+        alt: "Wireframes for settings with dark theme and dyslexia font toggles, a profile form and currency conversion.",
+        caption: "wireframes: settings, profile and currency",
+      },
+    ],
     color: "#7BD88F",
     tint: "#CFF3D6",
     creature: "A green bug with a sprout on its head, holding a gold coin.",
     report: {
       aim: "Help people see where their money goes, set spending goals and keep to them.",
       method: [
+        "I drew the wireframes first, phone-sized: every screen from sign-in and the dashboard to goals, reports, AI tips and achievements.",
         "React 19, Vite and Tailwind CSS on the front; Java 17, Spring Boot 3.5, Spring Data JPA and PostgreSQL behind it.",
         "Session-based sign-in, with password recovery through security questions.",
         "Gemini tips and currency conversion are called from Spring Boot only, so no provider keys ever reach the browser.",
-        "Written up to deploy as a Vercel frontend, with the API and database on Render.",
       ],
       results: [
         "Expense history with filters, recurring expenses and spending goals.",
         "Weekly, monthly and yearly reports, exportable as PDF.",
         "Achievements, dark mode and an easier-to-read font option.",
-        "Backend tests through Maven; lint, build and npm audit on the frontend.",
+        "93 backend tests across 15 test classes. I wrote the controller tests covering every endpoint.",
+        "Since the course, I've moved PDF reports onto the server, shown only the categories you actually spent in, put one signed-in check on every expense route, and fixed the phone layout.",
       ],
       discussion: [
-        "Built in a team of five for ELEC5619. The repo credits every teammate by name.",
-        "The public repo carries no database contents, credentials or old Git history, and demo users are off by default.",
+        "Built in a team of five for ELEC5619 in 2025. I worked on the frontend and kept our tasks on track in Jira; the repo credits every teammate by name.",
+        "Our retrospective's main lesson: write each meeting's decisions in a shared log, so five people with different backgrounds stay aligned.",
+        "The public repo carries no database contents or credentials, and demo users are off by default.",
       ],
     },
   },
@@ -123,6 +148,7 @@ export const projects = [
         src: "/projects/cryptochat-chat.webp",
         alt: "Bit answering How is Bitcoin performing? with price facts and a 30-day line chart.",
         caption: "Bit answers with a chart",
+        tall: true,
       },
       {
         src: "/projects/cryptochat-coin.webp",

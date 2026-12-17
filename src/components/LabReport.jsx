@@ -27,7 +27,7 @@ const Part = ({ title, children }) => (
     className="report-part"
     initial="hidden"
     whileInView="shown"
-    viewport={{ once: true, amount: 0.3 }}
+    viewport={{ once: true, margin: "0px 0px -15% 0px" }}
     variants={{ hidden: { opacity: 0, y: 24 }, shown: { opacity: 1, y: 0 } }}
     transition={{ duration: 0.5 }}
   >
@@ -97,13 +97,13 @@ const LabReport = ({ project }) => {
             {project.image && (
               <figure className="photo report-photo">
                 <img src={project.image} alt={project.imageAlt ?? `${project.title} screenshot`} loading="lazy" />
-                <figcaption className="hand">fig. 1: {project.short}, observed in the wild</figcaption>
+                <figcaption className="hand">fig. 1: {project.imageCaption ?? `${project.short}, observed in the wild`}</figcaption>
               </figure>
             )}
             {project.gallery?.length > 0 && (
-              <div className="report-gallery">
+              <div className={`report-gallery ${project.gallery[0].tall ? "has-tall" : ""}`}>
                 {project.gallery.map((shot, i) => (
-                  <figure key={shot.src} className="photo report-photo">
+                  <figure key={shot.src} className={`photo report-photo ${shot.wide ? "is-wide" : ""}`}>
                     <img src={shot.src} alt={shot.alt} loading="lazy" />
                     <figcaption className="hand">fig. {i + 2}: {shot.caption}</figcaption>
                   </figure>

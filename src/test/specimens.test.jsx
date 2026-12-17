@@ -47,11 +47,11 @@ describe("slide tray", () => {
     expect(checked()[0].textContent).toContain(projects[0].title);
   });
 
-  it("shows a drawn plate and the repo link for a project without a screenshot", async () => {
+  it("shows Spend Wise's wireframes, repo link and lab report", async () => {
     const user = userEvent.setup();
     render(<Specimens />);
     await user.click(screen.getByRole("radio", { name: "Spend Wise" }));
-    expect(screen.getByText("field sketch: screenshot coming soon")).toBeTruthy();
+    expect(screen.getByAltText(/Spend Wise wireframes/).getAttribute("src")).toBe("/projects/spend-wise.webp");
     expect(screen.getByRole("link", { name: /GitHub/ }).getAttribute("href")).toBe("https://github.com/eppm27/SpendWise");
     expect(screen.getByRole("link", { name: /read the lab report/ }).getAttribute("href")).toBe("/lab/spend");
   });

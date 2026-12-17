@@ -1727,7 +1727,7 @@ input.annot-label {
   font-size: 20px;
 }
 
-/* More figures under fig. 1: a tall first shot on the left, the rest stacked beside it. */
+/* More figures under fig. 1. Phones stack them; wider screens use the layouts below. */
 .report-gallery {
   display: grid;
   gap: 18px;
@@ -1739,13 +1739,23 @@ input.annot-label {
 }
 
 @media (min-width: 760px) {
-  .report-gallery {
+  .report-gallery.has-tall {
     grid-template-columns: 5fr 7fr;
     align-items: start;
   }
 
-  .report-gallery .photo:first-child {
+  .report-gallery.has-tall .photo:first-child {
     grid-row: span 2;
+  }
+
+  /* Otherwise two to a row; a `wide` figure takes a row of its own. */
+  .report-gallery:not(.has-tall) {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .report-gallery .photo.is-wide {
+    grid-column: 1 / -1;
   }
 }
 
