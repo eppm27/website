@@ -716,7 +716,10 @@ svg .eye {
   font-size: 20px;
 }
 
+/* position: relative keeps each slide's hidden screen-reader label inside the tray's scroll box.
+   Without it the labels of off-screen slides stretched the page on phones, so it could zoom out. */
 .slide {
+  position: relative;
   padding: 0;
   border: 0;
   background: none;
@@ -1495,6 +1498,9 @@ svg .eye {
   top: 0;
   left: 0;
   z-index: 41;
+  /* Full width and clipped sideways, so a box or label at the edge can't widen the page on phones. */
+  width: 100%;
+  overflow-x: clip;
   pointer-events: none;
 }
 
@@ -1535,6 +1541,11 @@ svg .eye {
   font-size: 20px;
   white-space: nowrap;
   pointer-events: auto;
+}
+
+.label-end .annot-label {
+  left: auto;
+  right: -3px;
 }
 
 input.annot-label {

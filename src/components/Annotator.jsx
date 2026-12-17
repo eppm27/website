@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 
 const MIN = 14;
+// Room a label needs. Near the right edge it lines up with the box's right side instead.
+const LABEL_ROOM = 250;
+const pageWidth = () => document.documentElement.clientWidth || window.innerWidth;
 
 // Annotation mode: drag anywhere to draw a labelled box, like the cell annotation tool.
 // Boxes live in page coordinates, so they scroll with the page. Nothing is saved.
@@ -58,7 +61,11 @@ const Annotator = ({ active, onExit }) => {
       {shown.length > 0 && (
         <div className="annot-boxes" aria-hidden={editing === null}>
           {shown.map((box, i) => (
-            <div key={i} className="annot-box" style={{ left: box.x, top: box.y, width: box.w, height: box.h }}>
+            <div
+              key={i}
+              className={`annot-box ${box.x + LABEL_ROOM > pageWidth() ? "label-end" : ""}`}
+              style={{ left: box.x, top: box.y, width: box.w, height: box.h }}
+            >
               <svg width={box.w} height={box.h} aria-hidden="true">
                 <rect className="annot-halo" x="2" y="2" width={Math.max(0, box.w - 4)} height={Math.max(0, box.h - 4)} rx="8" />
                 <rect className="march" x="2" y="2" width={Math.max(0, box.w - 4)} height={Math.max(0, box.h - 4)} rx="8" />
