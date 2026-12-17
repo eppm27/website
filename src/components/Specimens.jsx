@@ -1,8 +1,11 @@
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import Creature from "./Creature";
-import { projects } from "../data/projects";
+import { projects, inWords } from "../data/projects";
 import { reportPath } from "../router";
+
+// "Seven", from however many projects there are.
+const HOW_MANY = inWords(projects.length).replace(/^./, (c) => c.toUpperCase());
 
 const MotionDiv = m.div;
 const pop = { type: "spring", stiffness: 260, damping: 14 };
@@ -84,7 +87,7 @@ const Specimens = () => {
         <div className="section-head">
           <h2 className="display section-title">Specimens</h2>
           <p className="section-intro">
-            Six things I&apos;ve built. Pick a slide from the tray and it slides onto the stage.
+            {HOW_MANY} things I&apos;ve built. Pick a slide from the tray and it slides onto the stage.
           </p>
         </div>
 
