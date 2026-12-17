@@ -21,8 +21,7 @@ describe("slide tray", () => {
     expect(screen.getByRole("radio", { name: "CryptoChat" }).getAttribute("aria-checked")).toBe("true");
     expect(screen.getByRole("heading", { level: 3, name: "CryptoChat" })).toBeTruthy();
     expect(screen.getByRole("link", { name: /read the lab report/ }).getAttribute("href")).toBe("/lab/crypto");
-    // No screenshot yet, so the drawn field sketch stands in.
-    expect(screen.getByText(/screenshot coming soon/)).toBeTruthy();
+    expect(screen.getByAltText(/CryptoChat home screen/).getAttribute("src")).toBe("/projects/cryptochat.webp");
   });
 
   it("moves through the tray with the arrow keys, Home and End", async () => {
@@ -48,11 +47,12 @@ describe("slide tray", () => {
     expect(checked()[0].textContent).toContain(projects[0].title);
   });
 
-  it("hides projects without a report link when they have none", async () => {
+  it("shows a drawn plate and the repo link for a project without a screenshot", async () => {
     const user = userEvent.setup();
     render(<Specimens />);
     await user.click(screen.getByRole("radio", { name: "Spend Wise" }));
-    expect(screen.queryByRole("link", { name: /read the lab report/ })).toBeNull();
-    expect(screen.getByText("private repo for now")).toBeTruthy();
+    expect(screen.getByText("field sketch: screenshot coming soon")).toBeTruthy();
+    expect(screen.getByRole("link", { name: /GitHub/ }).getAttribute("href")).toBe("https://github.com/eppm27/SpendWise");
+    expect(screen.getByRole("link", { name: /read the lab report/ }).getAttribute("href")).toBe("/lab/spend");
   });
 });

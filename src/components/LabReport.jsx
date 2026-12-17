@@ -96,9 +96,19 @@ const LabReport = ({ project }) => {
             </ul>
             {project.image && (
               <figure className="photo report-photo">
-                <img src={project.image} alt={`${project.title} screenshot`} loading="lazy" />
+                <img src={project.image} alt={project.imageAlt ?? `${project.title} screenshot`} loading="lazy" />
                 <figcaption className="hand">fig. 1: {project.short}, observed in the wild</figcaption>
               </figure>
+            )}
+            {project.gallery?.length > 0 && (
+              <div className="report-gallery">
+                {project.gallery.map((shot, i) => (
+                  <figure key={shot.src} className="photo report-photo">
+                    <img src={shot.src} alt={shot.alt} loading="lazy" />
+                    <figcaption className="hand">fig. {i + 2}: {shot.caption}</figcaption>
+                  </figure>
+                ))}
+              </div>
             )}
           </Part>
           <Part title="Discussion">

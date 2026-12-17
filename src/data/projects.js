@@ -1,6 +1,7 @@
 // Each project is a specimen: a little bug drawn in Creature.jsx, shown under the lens.
 // `report` feeds its lab report page (/lab/<id>). Facts come from each repo's README and the CV.
 // `image: null` shows a drawn plate until a real screenshot is added to public/projects.
+// `imageAlt` describes the main screenshot; `gallery` adds more figures to the lab report.
 export const projects = [
   {
     id: "adventure",
@@ -75,45 +76,88 @@ export const projects = [
     short: "spend wise",
     latin: "Nummus prudens",
     title: "Spend Wise",
-    blurb: "Budgeting, transactions and personal finance workflows, with AI help from Gemini.",
-    notes: ["budgets", "transactions", "Gemini insights"],
-    tags: ["React", "Spring Boot", "PostgreSQL", "Gemini"],
-    links: [],
+    blurb:
+      "A budget tracker for expenses, spending goals and reports, with optional spending tips from Gemini. Built in a team of five; I maintain it now.",
+    notes: ["goals + recurring expenses", "reports with PDF export", "dark mode + readable font", "Gemini spending tips"],
+    tags: ["React", "Tailwind CSS", "Java", "Spring Boot", "PostgreSQL", "Gemini"],
+    links: [{ label: "GitHub", href: "https://github.com/eppm27/SpendWise" }],
     image: null,
     color: "#7BD88F",
     tint: "#CFF3D6",
     creature: "A green bug with a sprout on its head, holding a gold coin.",
-    report: null,
+    report: {
+      aim: "Help people see where their money goes, set spending goals and keep to them.",
+      method: [
+        "React 19, Vite and Tailwind CSS on the front; Java 17, Spring Boot 3.5, Spring Data JPA and PostgreSQL behind it.",
+        "Session-based sign-in, with password recovery through security questions.",
+        "Gemini tips and currency conversion are called from Spring Boot only, so no provider keys ever reach the browser.",
+        "Written up to deploy as a Vercel frontend, with the API and database on Render.",
+      ],
+      results: [
+        "Expense history with filters, recurring expenses and spending goals.",
+        "Weekly, monthly and yearly reports, exportable as PDF.",
+        "Achievements, dark mode and an easier-to-read font option.",
+        "Backend tests through Maven; lint, build and npm audit on the frontend.",
+      ],
+      discussion: [
+        "Built in a team of five for ELEC5619. The repo credits every teammate by name.",
+        "The public repo carries no database contents, credentials or old Git history, and demo users are off by default.",
+      ],
+    },
   },
   {
     id: "crypto",
     short: "cryptochat",
     latin: "Garrulus cryptus",
     title: "CryptoChat",
-    blurb: "An AI chat for crypto research, with live market data, news and portfolio tracking.",
-    notes: ["AI chat assistant", "Node/Express API", "MongoDB", "recruiter demo mode"],
-    tags: ["React", "Node.js", "Express", "MongoDB", "JWT", "Gemini", "Docker"],
-    links: [{ label: "GitHub", href: "https://github.com/eppm27/cryptochat" }],
-    image: null,
+    blurb:
+      "An AI research assistant for crypto: plain-English answers built from live prices, news and your own portfolio, with charts drawn into the chat.",
+    notes: ["answers stream in, with charts", "calm terminal look", "prices in AUD", "try it: no sign-up demo"],
+    tags: ["React", "Tailwind CSS", "Node.js", "Express", "MongoDB", "Gemini", "Docker"],
+    links: [{ label: "GitHub", href: "https://github.com/eppm27/CryptoChat" }],
+    image: "/projects/cryptochat.webp",
+    imageAlt:
+      "CryptoChat home screen: Bit asks what you would like to know, above a question box and a demo portfolio worth $36,064.",
+    gallery: [
+      {
+        src: "/projects/cryptochat-chat.webp",
+        alt: "Bit answering How is Bitcoin performing? with price facts and a 30-day line chart.",
+        caption: "Bit answers with a chart",
+      },
+      {
+        src: "/projects/cryptochat-coin.webp",
+        alt: "The Bitcoin page: price, a one-line summary from Bit, a week of prices and two buttons.",
+        caption: "a coin page, extra detail folded away",
+      },
+      {
+        src: "/projects/cryptochat-wallet.webp",
+        alt: "The wallet: worth now, change today and gain since purchase, above a table of three coins.",
+        caption: "the wallet, gains since purchase in AUD",
+      },
+    ],
     color: "#7FC8FF",
     tint: "#CDEBFF",
     creature: "A blue bug typing in a speech bubble, with a gold key.",
     report: {
-      aim: "Put crypto market data, financial news, portfolio tracking and an AI assistant in one place.",
+      aim: "Put crypto prices, news, portfolio tracking and an AI assistant in one place, in a way a first-time visitor understands without a tour.",
       method: [
-        "React 18, Vite and Tailwind on the front; Node.js, Express and MongoDB behind a JWT-secured REST API.",
-        "Prices and news come from CoinGecko, Twelve Data and Alpha Vantage.",
-        "One Docker image serves the API and the built frontend from the same origin.",
+        "React 19, Vite and Tailwind on the front; Node.js, Express and MongoDB behind a REST API, with sessions in httpOnly cookies.",
+        "Gemini's answers stream to the browser word by word. Each question carries the user's wallet, the last few messages and market data for the coins it mentions.",
+        "When a chart helps, Gemini describes it in a small JSON block; the server fills it with real prices and the app draws it.",
+        "Prices from CoinGecko and news from Alpha Vantage and RapidAPI refresh hourly into MongoDB, so pages never wait on outside APIs.",
+        "One Docker image serves the API and the built frontend from the same address.",
       ],
       results: [
-        "Began as a UNSW capstone (Feb – May 2025), where I led a team of four using agile.",
-        "Chatbot queries answered in under 500 ms for 50+ users.",
-        "85%+ test coverage, with GitHub Actions running the checks.",
-        "A recruiter demo with sample data, so anyone can try it without signing up.",
+        "Began as a UNSW capstone (Feb – May 2025), where I led a team of four using agile: chatbot queries answered in under 500 ms for 50+ users, with 85%+ test coverage.",
+        "A calm terminal redesign: amber on near-black, four places to go, one job per screen, and an assistant called Bit that shows its mood with a little text face.",
+        "A demo account with sample data runs entirely in the browser, so anyone can try it without signing up.",
+        "Rate-limited logins, an hourly allowance of AI messages per account, and single-use reset links that expire after an hour.",
+        "Lint, Jest and Vitest tests and a build run in GitHub Actions on every pull request.",
       ],
       discussion: [
+        "The first design packed everything onto each screen and felt overwhelming to a newcomer. Now the home screen is just a question box and your portfolio, and candles, RSI and market size wait under More details.",
         "The capstone version used OpenAI; the portfolio version I maintain now runs on Google Gemini.",
-        "The demo keeps working when the optional market, news and AI keys aren't configured.",
+        "If a market, news or AI key is missing, only the feature that needs it stops. The rest of the app, and the demo, keep working.",
       ],
     },
   },
